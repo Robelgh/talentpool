@@ -126,8 +126,8 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="grid h-[100dvh] min-h-[600px] w-full overflow-hidden bg-paper lg:grid-cols-2">
-      <section className="hidden h-full w-full bg-brand-dark p-8 text-white lg:flex lg:flex-col lg:justify-between xl:p-12">
+    <main className="grid min-h-screen bg-paper lg:grid-cols-2">
+      <section className="hidden bg-brand-dark p-8 text-white lg:flex lg:flex-col lg:justify-between xl:p-20">
         <div className="flex items-center gap-3">
           <img src="/africomLogo.jpeg" alt="" className="h-11 w-11 rounded-lg object-cover" />
           <div>
@@ -149,7 +149,7 @@ export default function LoginPage() {
         <p className="text-xs text-white/60">Africom Technologies, Workforce Intelligence</p>
       </section>
 
-      <section className="flex h-full w-full items-center justify-center px-5 py-10 sm:px-10 xl:px-16">
+      <section className="flex min-h-screen items-center justify-center px-5 py-10 sm:px-10 xl:px-16">
         <div className="w-full max-w-md">
           <Link href="/landing" className="mb-8 inline-flex items-center gap-2 rounded text-sm text-muted hover:text-ink">
             <ArrowLeft size={14} /> Back to overview
