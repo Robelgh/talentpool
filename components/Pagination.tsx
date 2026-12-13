@@ -8,7 +8,7 @@ const PAGE_SIZES = [10, 20, 50, 100];
 interface Props {
   pag:        PaginationState;
   sizes?:     number[];  // which page-size options to show; defaults to PAGE_SIZES
-  noun?:      string;    // e.g. "talent", "offer" — used in "1–20 of 1240 talents"
+  noun?:      string;    // e.g. "talent", "offer" — used in "1–20 of 2200 talents"
 }
 
 /** Build a compact window of page numbers with ellipsis */

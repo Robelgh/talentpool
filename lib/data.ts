@@ -238,7 +238,7 @@ function buildHistory(status: Status, since: string): HistoryEntry[] {
 }
 
 function makeTalent(i: number): Talent {
-  let status = weighted(STATUS_WEIGHTS);
+  let status: Status = weighted(STATUS_WEIGHTS);
   let cluster: string;
 
   if (i <= 25) {
@@ -250,14 +250,12 @@ function makeTalent(i: number): Talent {
   } else if (i <= 50) {
     cluster = "Fee Collection";
     status = "Hired";
-  } else if (i <= 180) {
+  } else if (i <= 160) {
     cluster = TALENT_CLUSTERS[(i - 51) % 5 + 3];
     status = i % 3 === 0 ? "Ready to Hire" : i % 3 === 1 ? "Screened" : "Assessed";
-  } else if (i <= 300) {
-    cluster = TALENT_CLUSTERS[(i - 181) % 5 + 3];
-    status = i % 4 === 0 ? "On Hold" : i % 4 === 1 ? "Offered" : i % 4 === 2 ? "Hired" : "Ready to Hire";
   } else {
-    cluster = TALENT_CLUSTERS[(i - 301) % TALENT_CLUSTERS.length];
+    cluster = TALENT_CLUSTERS[(i - 161) % TALENT_CLUSTERS.length];
+    status = "Rejected";
   }
   const category = pick(Object.keys(CATEGORIES));
   const cat      = CATEGORIES[category];
@@ -267,7 +265,6 @@ function makeTalent(i: number): Talent {
 
   let score: number | null = null;
   if (status === "Assessed")                                               score = between(45, 90);
-  else if (status === "On Hold")                                           score = between(55, 90);
   else if (status === "Rejected")                                          score = between(30, 65);
   else if (["Ready to Hire", "Offered", "Hired"].includes(status))        score = between(70, 96);
 
@@ -306,7 +303,7 @@ function makeTalent(i: number): Talent {
   let availability: Availability;
   if (status === "Ready to Hire") {
     availability = weighted<Availability>([["Immediate", 45], ["Within 2 weeks", 40], ["Within 1 month", 15]]);
-  } else if (status === "Hired" || status === "Offered") {
+  } else if (status === "Hired") {
     availability = weighted<Availability>([["Within 2 weeks", 50], ["Within 1 month", 50]]);
   } else {
     availability = weighted<Availability>([["Immediate", 20], ["Within 2 weeks", 20], ["Within 1 month", 30], ["More than 1 month", 20], ["Not available", 10]]);
@@ -356,13 +353,13 @@ function makeTalent(i: number): Talent {
     skills,
     assessments,
     history,
-    position:       status === "Hired" || status === "Offered" ? cat.titles[titleIdx] : undefined,
-    department:     status === "Hired" || status === "Offered" ? cat.dept              : undefined,
+    position:       status === "Hired" ? cat.titles[titleIdx] : undefined,
+    department:     status === "Hired" ? cat.dept              : undefined,
     hireDate:       status === "Hired"                         ? statusSince           : undefined,
   };
 }
 
-export const TALENTS: Talent[] = Array.from({ length: 1240 }, (_, i) => makeTalent(i + 1));
+export const TALENTS: Talent[] = Array.from({ length: 2200 }, (_, i) => makeTalent(i + 1));
 
 export const getTalent      = (id: string) => TALENTS.find((t) => t.id === id);
 export const CITIES         = PLACES.map((p) => p.city);

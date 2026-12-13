@@ -153,7 +153,7 @@ export default function LandingPage() {
             </div>
             <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-line pt-6">
               {[
-                ["1,240", "candidates in the pool"],
+                ["2,200", "candidates in the pool"],
                 ["8", "BPO service lines"],
                 ["8", "campaign profiles"],
               ].map(([value, label]) => (
