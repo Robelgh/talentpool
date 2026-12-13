@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  --paper: 243 246 247;
+  --surface: 255 255 255;
+  --ink: 24 38 40;
+  --muted: 102 119 122;
+  --line: 220 229 230;
+  --brand: 23 63 158;
+  --brand-dark: 18 49 124;
+  --brand-soft: 224 232 248;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: 13 24 26;
+  --surface: 20 33 35;
+  --ink: 232 239 238;
+  --muted: 159 174 176;
+  --line: 48 67 69;
+  --brand: 96 145 240;
+  --brand-dark: 132 168 240;
+  --brand-soft: 31 49 82;
+}
+body { @apply bg-paper text-ink font-sans antialiased; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 56%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(var(--brand) / 0.24), transparent);
+  pointer-events: none;
+}
+
+:focus-visible { outline: 2px solid rgb(var(--brand)); outline-offset: 2px; }
+
+.field {
+  @apply w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted/70;
+}
+.btn {
+  @apply inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium transition-colors disabled:opacity-50;
+}
+.btn-primary { @apply bg-brand text-white hover:bg-brand-dark; }
+.btn-quiet { @apply border border-line bg-surface text-ink hover:bg-paper; }
+.th { @apply px-4 py-2.5 text-left text-xs font-medium text-muted whitespace-nowrap; }
+.td { @apply px-3 py-3 align-middle text-sm sm:px-4; }
+
+@media (max-width: 639px) {
+  .th { @apply px-3 py-2; }
+  .field { min-height: 42px; }
+  .btn { min-height: 40px; }
+}
+
+@media (min-width: 1024px) {
+  aside {
+    width: var(--sidebar-width, 14rem);
+  }
+  main {
+    margin-left: var(--sidebar-width, 14rem);
+  }
+  html[data-sidebar="collapsed"] main {
+    margin-left: 5rem;
+  }
+  html[data-sidebar="collapsed"] aside {
+    width: 5rem;
+  }
+  html[data-sidebar="collapsed"] .quick-search-trigger {
+    left: 5.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
