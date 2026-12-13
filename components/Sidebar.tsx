@@ -48,7 +48,7 @@ export default function Sidebar() {
 
   return (
     <aside
-      className="border-b border-line bg-surface transition-[width] duration-200 lg:fixed lg:inset-y-0 lg:left-0 lg:border-b-0 lg:border-r"
+      className="app-sidebar border-b border-line bg-surface transition-[width] duration-200 lg:fixed lg:inset-y-0 lg:left-0 lg:border-b-0 lg:border-r"
       style={isDesktop ? { width: collapsed ? "5rem" : "14rem" } : undefined}
     >
       <div className={`flex items-center justify-between gap-2 px-3 py-3 lg:px-3 lg:py-4 ${collapsed ? "lg:block" : "lg:block"}`}>

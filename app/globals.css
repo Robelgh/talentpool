@@ -55,7 +55,7 @@ body::before {
 }
 
 @media (min-width: 1024px) {
-  aside {
+  aside.app-sidebar {
     width: var(--sidebar-width, 14rem);
   }
   main {
@@ -64,7 +64,7 @@ body::before {
   html[data-sidebar="collapsed"] main {
     margin-left: 5rem;
   }
-  html[data-sidebar="collapsed"] aside {
+  html[data-sidebar="collapsed"] aside.app-sidebar {
     width: 5rem;
   }
   html[data-sidebar="collapsed"] .quick-search-trigger {
