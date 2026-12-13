@@ -126,127 +126,150 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="login-shell grid min-h-[100dvh] bg-surface lg:grid-cols-[minmax(0,1.08fr)_minmax(420px,0.92fr)]">
-      {loading && <div className="fixed left-0 top-0 z-50 h-1 w-full origin-left animate-pulse bg-brand" />}
-
-      <aside className="relative hidden min-h-screen overflow-hidden bg-[#12366F] px-10 py-8 text-white lg:flex lg:flex-col xl:px-14">
-        <Link href="/landing" className="flex w-fit items-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-lg bg-white">
-            <img src="/africomLogo.jpeg" alt="Africom" className="h-9 w-9 rounded object-contain" />
-          </span>
-          <span>
-            <span className="block text-lg font-bold leading-tight">AfriERP</span>
-            <span className="block text-xs text-blue-100">HR &amp; Payroll</span>
-          </span>
-        </Link>
-
-        <div className="m-auto max-w-xl py-10">
-          <p className="mb-5 text-sm font-medium uppercase tracking-wide text-blue-200">Workforce Intelligence</p>
-          <h1 className="text-5xl font-bold leading-[1.04] text-white xl:text-6xl">
-            Your People.
-            <span className="mt-2 block text-blue-200">One Powerful Platform.</span>
-          </h1>
-          <p className="mt-6 max-w-lg text-lg leading-8 text-blue-100">
-            Sign in to manage your employees, payroll, attendance and recruitment from one place.
-          </p>
-          <ul className="mt-8 space-y-3 text-sm text-white">
-            <li className="flex items-center gap-3"><span className="grid h-6 w-6 place-items-center rounded-full bg-white/10">✓</span> Centralized employee database</li>
-            <li className="flex items-center gap-3"><span className="grid h-6 w-6 place-items-center rounded-full bg-white/10">✓</span> Automated payroll processing</li>
-            <li className="flex items-center gap-3"><span className="grid h-6 w-6 place-items-center rounded-full bg-white/10">✓</span> Employee self-service portal</li>
-          </ul>
+    <main className="grid min-h-screen bg-paper lg:grid-cols-[1fr_480px]">
+      <section className="hidden bg-brand-dark p-10 text-white lg:flex lg:flex-col lg:justify-between xl:p-14">
+        <div className="flex items-center gap-3">
+          <img src="/africomLogo.jpeg" alt="" className="h-11 w-11 rounded-lg object-cover" />
+          <div>
+            <p className="font-semibold leading-tight">Africom BPO</p>
+            <p className="text-xs text-white/65">Workforce Intelligence</p>
+          </div>
         </div>
 
-        <p className="text-xs text-blue-200">© 2026 Africom Technologies. All rights reserved.</p>
-      </aside>
+        <div className="max-w-xl">
+          <h1 className="text-4xl font-semibold leading-[1.1] xl:text-5xl">Turn workforce data into campaign readiness.</h1>
+          <p className="mt-4 max-w-md leading-7 text-white/75">
+            See which campaigns are fully staffed, where seats are open, and who is ready to deploy.
+          </p>
+          <div className="mt-8 max-w-lg">
+            <CoverageBoard />
+          </div>
+        </div>
 
-      <section className="flex min-h-[100dvh] items-center justify-center px-5 py-8 sm:px-10">
-        <div className="w-full max-w-[430px]">
-          <Link href="/landing" className="mb-8 flex items-center gap-3 lg:hidden">
-            <span className="grid h-11 w-11 place-items-center rounded-lg border border-line bg-white">
-              <img src="/africomLogo.jpeg" alt="Africom" className="h-9 w-9 rounded object-contain" />
-            </span>
-            <span>
-              <span className="block text-lg font-bold leading-tight text-brand-dark">AfriERP</span>
-              <span className="block text-xs text-muted">HR &amp; Payroll</span>
-            </span>
+        <p className="text-xs text-white/60">Africom Technologies, Workforce Intelligence</p>
+      </section>
+
+      <section className="flex min-h-screen items-center justify-center px-5 py-10 sm:px-10">
+        <div className="w-full max-w-sm">
+          <Link href="/landing" className="mb-8 inline-flex items-center gap-2 rounded text-sm text-muted hover:text-ink">
+            <ArrowLeft size={14} /> Back to overview
           </Link>
 
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-[34px]">Welcome back</h1>
-            <p className="mt-2 text-sm text-muted">Sign in to continue to your account.</p>
+          <div className="mb-6 flex items-center gap-3 lg:hidden">
+            <img src="/africomLogo.jpeg" alt="" className="h-11 w-11 rounded-lg object-cover" />
+            <p className="font-semibold">Africom BPO</p>
           </div>
 
-          {errors.form && (
-            <div role="alert" className="mb-5 flex gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
-              <AlertCircle size={18} className="mt-0.5 shrink-0" />
-              <div><strong className="block">Sign-in unavailable</strong><span>{errors.form}</span></div>
-            </div>
-          )}
+          <h1 className="text-3xl font-semibold tracking-tight">Welcome back</h1>
+          <p className="mt-2 text-sm text-muted">Sign in to manage the BPO workforce.</p>
 
-          <form onSubmit={submit} noValidate autoComplete="on" className="space-y-5">
+          <form onSubmit={submit} noValidate className="mt-8 space-y-5">
+            <div role="alert" aria-live="assertive">
+              {errors.form && (
+                <p className="flex gap-2 rounded-md border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-800">
+                  <AlertCircle size={16} className="mt-0.5 shrink-0" /> {errors.form}
+                </p>
+              )}
+            </div>
+
             <div>
-              <label htmlFor="email" className="mb-2 block text-sm font-semibold text-ink">Username</label>
+              <label htmlFor="email" className="mb-1.5 block text-sm font-medium">
+                Email address
+              </label>
               <div className="relative">
-                <Mail size={17} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
+                <Mail size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
                 <input
                   id="email"
                   ref={emailRef}
                   type="email"
                   inputMode="email"
-                  placeholder="Enter your username"
-                  className={`h-12 w-full rounded-md border bg-white pl-11 pr-3 text-sm text-ink outline-none transition placeholder:text-muted/60 focus:ring-2 focus:ring-brand/20 ${errors.email ? "border-red-400" : "border-line focus:border-brand"}`}
+                  className={`field pl-9 ${errors.email ? "border-red-400" : ""}`}
                   value={email}
-                  onChange={(e) => { setEmail(e.target.value); if (errors.email) setErrors((x) => ({ ...x, email: undefined })); }}
-                  autoComplete="username"
-                  disabled={loading}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (errors.email) setErrors((x) => ({ ...x, email: undefined }));
+                  }}
+                  autoComplete="email"
                   aria-invalid={!!errors.email}
+                  aria-describedby={errors.email ? "email-error" : undefined}
                 />
               </div>
-              {errors.email && <p className="mt-1.5 text-xs text-red-700">ⓘ {errors.email}</p>}
+              {errors.email && (
+                <p id="email-error" className="mt-1.5 text-sm text-red-700">
+                  {errors.email}
+                </p>
+              )}
             </div>
 
             <div>
-              <label htmlFor="password" className="mb-2 block text-sm font-semibold text-ink">Password</label>
+              <div className="mb-1.5 flex items-center justify-between">
+                <label htmlFor="password" className="text-sm font-medium">
+                  Password
+                </label>
+                <a href="mailto:support@africom.com?subject=Password%20reset" className="rounded text-sm text-brand hover:underline">
+                  Forgot password?
+                </a>
+              </div>
               <div className="relative">
-                <LockKeyhole size={17} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
+                <LockKeyhole size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
                 <input
                   id="password"
                   ref={passwordRef}
                   type={showPassword ? "text" : "password"}
-                  placeholder="Enter your password"
-                  className={`h-12 w-full rounded-md border bg-white pl-11 pr-11 text-sm text-ink outline-none transition placeholder:text-muted/60 focus:ring-2 focus:ring-brand/20 ${errors.password ? "border-red-400" : "border-line focus:border-brand"}`}
+                  className={`field pl-9 pr-11 ${errors.password ? "border-red-400" : ""}`}
                   value={password}
-                  onChange={(e) => { setPassword(e.target.value); if (errors.password) setErrors((x) => ({ ...x, password: undefined })); }}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    if (errors.password) setErrors((x) => ({ ...x, password: undefined }));
+                  }}
                   onKeyDown={checkCaps}
                   onKeyUp={checkCaps}
                   onBlur={() => setCapsLock(false)}
                   autoComplete="current-password"
-                  disabled={loading}
                   aria-invalid={!!errors.password}
+                  aria-describedby={errors.password ? "password-error" : capsLock ? "caps-note" : undefined}
                 />
-                <button type="button" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? "Hide password" : "Show password"} className="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded text-muted hover:bg-paper hover:text-ink">
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-pressed={showPassword}
+                  className="absolute right-1.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded text-muted hover:bg-paper hover:text-ink"
+                >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
-              {errors.password && <p className="mt-1.5 text-xs text-red-700">ⓘ {errors.password}</p>}
-              {capsLock && !errors.password && <p className="mt-1.5 text-xs text-[#7A5008]">⚠ Caps Lock is on.</p>}
+              {errors.password && (
+                <p id="password-error" className="mt-1.5 text-sm text-red-700">
+                  {errors.password}
+                </p>
+              )}
+              {capsLock && !errors.password && (
+                <p id="caps-note" className="mt-1.5 text-sm text-[#7A5008]">
+                  Caps Lock is on.
+                </p>
+              )}
             </div>
 
-            <button type="submit" disabled={loading} className="flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[#12366F] px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0D2A56] disabled:cursor-not-allowed disabled:opacity-60">
-              {loading ? <><Loader2 size={17} className="animate-spin" /> Signing you in…</> : <>Sign In <span aria-hidden="true">→</span></>}
+            <button type="submit" disabled={loading} className="btn btn-primary w-full justify-center py-3">
+              {loading ? (
+                <>
+                  <Loader2 size={16} className="animate-spin" /> Signing in
+                </>
+              ) : (
+                "Sign in"
+              )}
             </button>
           </form>
 
-          <div className="mt-7 flex flex-wrap justify-center gap-2 text-sm text-muted">
-            <span>New organization?</span>
-            <Link href="/landing" className="font-medium text-brand hover:underline">Register</Link>
-            <span aria-hidden="true">|</span>
-            <Link href="/landing" className="font-medium text-brand hover:underline">Back to home</Link>
+          <div className="mt-6 flex items-start justify-between gap-4 rounded-md border border-line bg-surface px-3.5 py-3">
+            <p className="text-xs leading-5 text-muted">
+              <span className="font-medium text-ink">Test account.</span> Credentials are prefilled for this workspace preview.
+            </p>
+            <button type="button" onClick={useDemo} className="shrink-0 rounded text-xs font-medium text-brand hover:underline">
+              Reset
+            </button>
           </div>
-
-          <button type="button" onClick={useDemo} className="mx-auto mt-5 block text-xs text-muted hover:text-brand">
-            Reset test account
-          </button>
         </div>
       </section>
     </main>
