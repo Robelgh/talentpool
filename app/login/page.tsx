@@ -126,8 +126,8 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="grid min-h-screen bg-paper lg:grid-cols-[1fr_480px]">
-      <section className="hidden bg-brand-dark p-10 text-white lg:flex lg:flex-col lg:justify-between xl:p-14">
+    <main className="grid h-[100dvh] min-h-[600px] w-full overflow-hidden bg-paper lg:grid-cols-2">
+      <section className="hidden h-full w-full bg-brand-dark p-8 text-white lg:flex lg:flex-col lg:justify-between xl:p-12">
         <div className="flex items-center gap-3">
           <img src="/africomLogo.jpeg" alt="" className="h-11 w-11 rounded-lg object-cover" />
           <div>
@@ -149,8 +149,8 @@ export default function LoginPage() {
         <p className="text-xs text-white/60">Africom Technologies, Workforce Intelligence</p>
       </section>
 
-      <section className="flex min-h-screen items-center justify-center px-5 py-10 sm:px-10">
-        <div className="w-full max-w-sm">
+      <section className="flex h-full w-full items-center justify-center px-5 py-10 sm:px-10 xl:px-16">
+        <div className="w-full max-w-md">
           <Link href="/landing" className="mb-8 inline-flex items-center gap-2 rounded text-sm text-muted hover:text-ink">
             <ArrowLeft size={14} /> Back to overview
           </Link>
@@ -262,14 +262,7 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <div className="mt-6 flex items-start justify-between gap-4 rounded-md border border-line bg-surface px-3.5 py-3">
-            <p className="text-xs leading-5 text-muted">
-              <span className="font-medium text-ink">Test account.</span> Credentials are prefilled for this workspace preview.
-            </p>
-            <button type="button" onClick={useDemo} className="shrink-0 rounded text-xs font-medium text-brand hover:underline">
-              Reset
-            </button>
-          </div>
+        
         </div>
       </section>
     </main>
